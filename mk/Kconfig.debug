@@ -7,6 +7,15 @@
 
 menu "Debug and logging"
 
+config TEE_CORE_DEBUG
+	bool "TEE core debug features"
+	default y
+	help
+	  If y, enable debug features of the TEE core (assertions and lock
+	  checks are enabled, panic and assert messages are more verbose, data
+	  and prefetch aborts show a stack dump). When disabled, the NDEBUG
+	  directive is defined so assertions are disabled.
+
 config TEE_CORE_LOG_LEVEL
 	int "TEE core log level"
 	default 2

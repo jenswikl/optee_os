@@ -68,12 +68,6 @@ CFG_CC_OPT_LEVEL ?= s
 # Enabling CFG_DEBUG_INFO makes debug information embedded in core.
 CFG_DEBUG_INFO ?= y
 
-# If y, enable debug features of the TEE core (assertions and lock checks
-# are enabled, panic and assert messages are more verbose, data and prefetch
-# aborts show a stack dump). When disabled, the NDEBUG directive is defined
-# so assertions are disabled.
-CFG_TEE_CORE_DEBUG ?= y
-
 # TA enablement
 # When defined to "y", TA traces are output according to
 # CFG_TEE_TA_LOG_LEVEL. Otherwise, they are not output at all
