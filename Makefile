@@ -1,3 +1,5 @@
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+
 SHELL = bash
 
 # It can happen that a makefile calls us, which contains an 'export' directive
@@ -99,6 +101,8 @@ endef
 $(foreach t, $(sort $(wildcard ta/*/user_ta.mk)), $(eval $(call build-user-ta,$(t))))
 endif
 endif
+
+$(call kconfig-check-frozen)
 
 include mk/cleandirs.mk
 

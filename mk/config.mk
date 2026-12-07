@@ -1,3 +1,5 @@
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+#
 # Default configuration values for OP-TEE core (all platforms).
 #
 # Platform-specific overrides are in core/arch/arm32/plat-*/conf.mk.
@@ -54,6 +56,10 @@ ifeq ($(DEBUG),1)
 $(call force,CFG_CC_OPT_LEVEL,0)
 $(call force,CFG_DEBUG_INFO,y)
 endif
+
+# Kconfig freeze point: the symbols defined in the Kconfig files get their
+# value here. Defaults for these symbols are in the Kconfig files.
+include mk/kconfig.mk
 
 # CFG_CC_OPT_LEVEL sets compiler optimization level passed with -O directive.
 # Optimize for size by default, usually gives good performance too.

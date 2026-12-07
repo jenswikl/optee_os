@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: BSD-2-Clause
+#
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+#
+# OP-TEE configuration symbols, evaluated by scripts/kconfig_freeze.py at
+# the Kconfig freeze point (mk/kconfig.mk). Symbols are named without the
+# CFG_ prefix, which is added when they are exported to make.
+#
+# The following macros are available: $(ARCH), $(PLATFORM),
+# $(PLATFORM_FLAVOR) and $(COMPILER).
+#
+# Each symbol is defined in the Kconfig file of the part of the code it
+# configures, for instance core/tee/Kconfig for the TEE core subsystem.
+# Options that apply across the core, ldelf, the libraries and TAs are in
+# the topic files mk/Kconfig.*.
+
+mainmenu "OP-TEE configuration"
