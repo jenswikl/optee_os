@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: BSD-2-Clause
+#
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+#
+# Debug, logging, profiling and embedded test options for the core,
+# ldelf, the libraries and TAs
+
+menu "Debug and logging"
+
+config TEE_CORE_LOG_LEVEL
+	int "TEE core log level"
+	default 2
+	help
+	  Log levels for the TEE core. Defines which core messages are
+	  displayed on the secure console. Disabling core log (level set to 0)
+	  also disables logs from the TAs.
+	  0: none
+	  1: error
+	  2: error + info
+	  3: error + info + debug
+	  4: error + info + debug + flow
+
+config TEE_TA_LOG_LEVEL
+	int "TA log level"
+	default 1
+	help
+	  If user-mode library libutils.a is built with CFG_TEE_TA_LOG_LEVEL=0,
+	  TA tracing is disabled regardless of the value of
+	  CFG_TEE_TA_LOG_LEVEL when the TA is built.
+
+endmenu
