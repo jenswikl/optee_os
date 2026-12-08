@@ -37,4 +37,11 @@ config TEE_TA_LOG_LEVEL
 	  TA tracing is disabled regardless of the value of
 	  CFG_TEE_TA_LOG_LEVEL when the TA is built.
 
+config TEE_CORE_TA_TRACE
+	bool "TA traces"
+	default y
+	help
+	  When defined to y, TA traces are output according to
+	  CFG_TEE_TA_LOG_LEVEL. Otherwise, they are not output at all.
+
 endmenu

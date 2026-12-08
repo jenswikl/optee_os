@@ -68,11 +68,6 @@ CFG_CC_OPT_LEVEL ?= s
 # Enabling CFG_DEBUG_INFO makes debug information embedded in core.
 CFG_DEBUG_INFO ?= y
 
-# TA enablement
-# When defined to "y", TA traces are output according to
-# CFG_TEE_TA_LOG_LEVEL. Otherwise, they are not output at all
-CFG_TEE_CORE_TA_TRACE ?= y
-
 # By default, OP-TEE masks interrupts when emitting console trace messages
 # and uses a spinlock to prevent they intertwine.
 # When CFG_CONSOLE_MASK_INTERRUPTS is disabled, OP-TEE only attempts,
