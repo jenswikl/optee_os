@@ -68,22 +68,6 @@ CFG_CC_OPT_LEVEL ?= s
 # Enabling CFG_DEBUG_INFO makes debug information embedded in core.
 CFG_DEBUG_INFO ?= y
 
-# If y, enable the memory leak detection feature in the bget memory allocator.
-# When this feature is enabled, calling mdbg_check(1) will print a list of all
-# the currently allocated buffers and the location of the allocation (file and
-# line number).
-# Note: make sure the log level is high enough for the messages to show up on
-# the secure console! For instance:
-# - To debug user-mode (TA) allocations: build OP-TEE *and* the TA with:
-#   $ make CFG_TEE_TA_MALLOC_DEBUG=y CFG_TEE_TA_LOG_LEVEL=3
-# - To debug TEE core allocations: build OP-TEE with:
-#   $ make CFG_TEE_CORE_MALLOC_DEBUG=y CFG_TEE_CORE_LOG_LEVEL=3
-CFG_TEE_CORE_MALLOC_DEBUG ?= n
-CFG_TEE_TA_MALLOC_DEBUG ?= n
-# Prints an error message and dumps the stack on failed memory allocations
-# using malloc() and friends.
-CFG_CORE_DUMP_OOM ?= $(CFG_TEE_CORE_MALLOC_DEBUG)
-
 # Mask to select which messages are prefixed with long debugging information
 # (severity, core ID, thread ID, component name, function name, line number)
 # based on the message level. If BIT(level) is set, the long prefix is shown.

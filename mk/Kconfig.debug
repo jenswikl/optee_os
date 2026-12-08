@@ -55,4 +55,37 @@ config CONSOLE_MASK_INTERRUPTS
 	  intertwine. However, trace messages from atomic contexts may still be
 	  inserted into or even interleaved with non-atomic trace messages.
 
+config TEE_CORE_MALLOC_DEBUG
+	bool "TEE core memory leak detection"
+	default n
+	help
+	  If y, enable the memory leak detection feature in the bget memory
+	  allocator of the TEE core. When this feature is enabled, calling
+	  mdbg_check(1) will print a list of all the currently allocated
+	  buffers and the location of the allocation (file and line number).
+	  Note: make sure the log level is high enough for the messages to show
+	  up on the secure console! For instance, build OP-TEE with:
+	    $ make CFG_TEE_CORE_MALLOC_DEBUG=y CFG_TEE_CORE_LOG_LEVEL=3
+
+config TEE_TA_MALLOC_DEBUG
+	bool "TA memory leak detection"
+	default n
+	help
+	  If y, enable the memory leak detection feature in the bget memory
+	  allocator of user-mode (TA) libraries. When this feature is enabled,
+	  calling mdbg_check(1) will print a list of all the currently
+	  allocated buffers and the location of the allocation (file and line
+	  number).
+	  Note: make sure the log level is high enough for the messages to show
+	  up on the secure console! For instance, build OP-TEE *and* the TA
+	  with:
+	    $ make CFG_TEE_TA_MALLOC_DEBUG=y CFG_TEE_TA_LOG_LEVEL=3
+
+config CORE_DUMP_OOM
+	bool "Dump the stack on failed memory allocations"
+	default TEE_CORE_MALLOC_DEBUG
+	help
+	  Prints an error message and dumps the stack on failed memory
+	  allocations using malloc() and friends.
+
 endmenu
