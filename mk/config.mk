@@ -68,14 +68,6 @@ CFG_CC_OPT_LEVEL ?= s
 # Enabling CFG_DEBUG_INFO makes debug information embedded in core.
 CFG_DEBUG_INFO ?= y
 
-# By default, OP-TEE masks interrupts when emitting console trace messages
-# and uses a spinlock to prevent they intertwine.
-# When CFG_CONSOLE_MASK_INTERRUPTS is disabled, OP-TEE only attempts,
-# when possible, to withhold trace message evictions to prevent they
-# intertwine. However, trace mesasges from atomic contexts may still be
-# inserted into or even interleaved with non-atomic trace messages.
-CFG_CONSOLE_MASK_INTERRUPTS ?= y
-
 # If y, enable the memory leak detection feature in the bget memory allocator.
 # When this feature is enabled, calling mdbg_check(1) will print a list of all
 # the currently allocated buffers and the location of the allocation (file and

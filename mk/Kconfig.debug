@@ -44,4 +44,15 @@ config TEE_CORE_TA_TRACE
 	  When defined to y, TA traces are output according to
 	  CFG_TEE_TA_LOG_LEVEL. Otherwise, they are not output at all.
 
+config CONSOLE_MASK_INTERRUPTS
+	bool "Mask interrupts when emitting console trace messages"
+	default y
+	help
+	  By default, OP-TEE masks interrupts when emitting console trace
+	  messages and uses a spinlock to prevent they intertwine.
+	  When CFG_CONSOLE_MASK_INTERRUPTS is disabled, OP-TEE only attempts,
+	  when possible, to withhold trace message evictions to prevent they
+	  intertwine. However, trace messages from atomic contexts may still be
+	  inserted into or even interleaved with non-atomic trace messages.
+
 endmenu
